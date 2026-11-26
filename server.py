@@ -52,13 +52,15 @@ try:
             pass
     if _ff_dir and _ff_dir not in os.environ.get("PATH", ""):
         os.environ["PATH"] = _ff_dir + os.pathsep + os.environ.get("PATH", "")
-except ImportError:
+except Exception:
     imageio_ffmpeg = None
 
 try:
     import reel_animator
 except Exception as _anim_err:
+    import traceback
     print(f"[ANIMATOR] Error importing reel_animator: {_anim_err}")
+    traceback.print_exc()
     reel_animator = None
 
 
