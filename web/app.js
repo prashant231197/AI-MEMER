@@ -4640,11 +4640,27 @@ function drawReelSatireAnchorDeskLayout(ctx, w, h, vid, hasVideo, topHook, capti
   const aHeadX = deskCenterX;
   const aHeadY = 645 * s;
 
+  // Cockroach Long Curved Antennas
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 3.5 * s;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(aHeadX - 12 * s, aHeadY - 38 * s);
+  ctx.bezierCurveTo(aHeadX - 45 * s, aHeadY - 85 * s, aHeadX - 85 * s, aHeadY - 95 * s, aHeadX - 75 * s, aHeadY - 130 * s);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(aHeadX + 12 * s, aHeadY - 38 * s);
+  ctx.bezierCurveTo(aHeadX + 45 * s, aHeadY - 85 * s, aHeadX + 85 * s, aHeadY - 95 * s, aHeadX + 75 * s, aHeadY - 130 * s);
+  ctx.stroke();
+
+  // Suit body (Navy blue jacket)
   ctx.fillStyle = '#1e3a8a';
   ctx.beginPath();
   ctx.ellipse(aHeadX, aHeadY + 70 * s, 70 * s, 44 * s, 0, 0, Math.PI * 2);
   ctx.fill();
 
+  // White formal shirt collar
   ctx.fillStyle = '#ffffff';
   ctx.beginPath();
   ctx.moveTo(aHeadX - 20 * s, aHeadY + 45 * s);
@@ -4653,6 +4669,7 @@ function drawReelSatireAnchorDeskLayout(ctx, w, h, vid, hasVideo, topHook, capti
   ctx.closePath();
   ctx.fill();
 
+  // Red & Gold striped tie
   ctx.fillStyle = '#b91c1c';
   ctx.beginPath();
   ctx.moveTo(aHeadX - 6 * s, aHeadY + 54 * s);
@@ -4663,10 +4680,14 @@ function drawReelSatireAnchorDeskLayout(ctx, w, h, vid, hasVideo, topHook, capti
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#f59e0b';
+  // Bug Head (Brown exoskeleton)
+  ctx.fillStyle = '#b45309';
   ctx.beginPath();
   ctx.arc(aHeadX, aHeadY, 44 * s, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2.5 * s;
+  ctx.stroke();
 
   ctx.fillStyle = '#ffffff';
   ctx.beginPath();
@@ -6039,7 +6060,7 @@ function getReelOverlayDataUrl(customData = null) {
   const publisher = customData?.publisher || state.selectedArticle?.publisher || 'TODAY MEMER';
   const layout = customData?.layout || reelState.layout;
 
-  renderSelectedLayout(ctx, w, h, null, false, topHook, caption, publisher, true, layout);
+  renderSelectedLayout(ctx, w, h, null, false, topHook, caption, publisher, true, layout, customData);
   return offCanvas.toDataURL('image/png');
 }
 
@@ -6786,11 +6807,11 @@ async function executeInstagramPublish() {
    BATCH REEL STUDIO & 1-CLICK INSTAGRAM AUTO-POST WORKFLOW
    ========================================================================== */
 const BATCH_PATTERNS = [
-  'reel_broadcast_highlights',
-  'reel_tom_doge_newspaper',
-  'reel_anchor_cat_buzz',
-  'reel_satire_anchor_desk',
-  'reel_global_diplomacy'
+  'reel_broadcast_highlights', // 1st: Breaking News & Highlights
+  'reel_satire_anchor_desk',    // 2nd: Cockroach Satire Anchor Desk (On Live TV)
+  'reel_anchor_cat_buzz',       // 3rd: Shocked Cat Anchor in Suit (News bhi Meme bhi)
+  'reel_tom_doge_newspaper',    // 4th: Tom & Doge Vintage Newspaper Desk
+  'reel_global_diplomacy'       // 5th: Global Summit 3D Flags & Diplomacy
 ];
 
 const batchState = {

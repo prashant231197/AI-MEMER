@@ -1834,7 +1834,7 @@ class BatchReelEngine:
 
             title = item.get("title", f"Story #{idx + 1}").strip()
             publisher = item.get("publisher", "").strip()
-            pattern = item.get("pattern", "reel_split")
+            pattern = item.get("pattern", "reel_broadcast_highlights")
             manual_url = item.get("manualUrl", "").strip()
             overlay_data = item.get("overlay", "") or item.get("overlayData", "")
 
@@ -2487,7 +2487,7 @@ class NewsServerHandler(http.server.SimpleHTTPRequestHandler):
             collab_mode = payload.get("collab_mode", "sequence" if (clips and len(clips) > 1) else "single")
             quality_enhancement = bool(payload.get("quality_enhancement", True))
             overlay = payload.get("overlay", "")
-            layout = payload.get("layout", "reel_split")
+            layout = payload.get("layout", "reel_broadcast_highlights")
             duration = int(payload.get("duration", 20))
             quality = payload.get("quality", "hd1080")
             color_grade = payload.get("color_grade", "none")
@@ -2660,7 +2660,7 @@ class NewsServerHandler(http.server.SimpleHTTPRequestHandler):
 
             video_name = payload.get("video_name", "")
             overlay = payload.get("overlay", "")
-            layout = payload.get("layout", "reel_split")
+            layout = payload.get("layout", "reel_broadcast_highlights")
             caption = payload.get("caption", "").strip()
             hashtags = payload.get("hashtags", "").strip()
             cover_data = payload.get("thumbnail", "")
